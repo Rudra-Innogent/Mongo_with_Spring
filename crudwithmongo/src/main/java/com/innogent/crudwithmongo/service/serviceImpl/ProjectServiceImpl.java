@@ -5,17 +5,19 @@ import com.innogent.crudwithmongo.dto.request.ProjectRequestDto;
 import com.innogent.crudwithmongo.dto.response.ProjectResponseDto;
 import com.innogent.crudwithmongo.entity.Project;
 import com.innogent.crudwithmongo.mapper.ProjectMapper;
-import com.innogent.crudwithmongo.repository.ProjectRepository;
 import com.innogent.crudwithmongo.service.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
 public class ProjectServiceImpl implements ProjectService {
 
     @Autowired
     private ProjectDao projectDao;
+
     @Autowired
     ProjectMapper projectMapper;
 

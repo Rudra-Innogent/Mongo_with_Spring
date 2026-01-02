@@ -15,10 +15,6 @@ public interface ProjectMapper {
     @Mapping(target = "companyId", ignore = true)
     @Mapping(target = "employeeIds", ignore = true)
     Project toEntity(ProjectRequestDto projectRequestDto);
-
-    @Mapping(target = "projectDescription", ignore = true)
-    @Mapping(target = "projectName", ignore = true)
-    @Mapping(target = "id", ignore = true)
-    Project updateToEntity(ProjectRequestDto projectRequestDto);
+    
 
 }

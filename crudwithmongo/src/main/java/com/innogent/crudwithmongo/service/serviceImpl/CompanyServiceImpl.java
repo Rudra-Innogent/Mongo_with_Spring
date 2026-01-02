@@ -44,11 +44,12 @@ public class CompanyServiceImpl implements CompanyService {
     }
 
     @Override
-    public void delete(String id) {
+    public CompanyResponseDto delete(String id) {
         Company company = companyDao.findById(id);
         if (company != null) {
             companyDao.delete(company);
         }
+        return companyMapper.toDto(company);
     }
 
     @Override

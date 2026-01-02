@@ -23,8 +23,8 @@ public class CompanyController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public void delete(@PathVariable String id) {
-        companyService.delete(id);
+    public ResponseEntity<CompanyResponseDto> delete(@PathVariable String id) {
+       return ResponseEntity.ok(companyService.delete(id));
     }
 
     @GetMapping("/getById/{id}")

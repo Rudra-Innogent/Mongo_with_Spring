@@ -4,17 +4,17 @@ import com.innogent.crudwithmongo.dto.request.CompanyRequestDto;
 import com.innogent.crudwithmongo.dto.response.CompanyResponseDto;
 import com.innogent.crudwithmongo.dto.response.EmployeeResponseDto;
 import com.innogent.crudwithmongo.dto.response.ProjectResponseDto;
-import com.innogent.crudwithmongo.entity.Employee;
-import com.innogent.crudwithmongo.entity.Project;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public interface CompanyService {
     CompanyResponseDto create(CompanyRequestDto companyRequestDto);
 
     CompanyResponseDto update(String companyId, List<String> employeeIds, List<String> projectIds);
 
-    void delete(String id);
+    CompanyResponseDto delete(String id);
 
     CompanyResponseDto findById(String id);
 

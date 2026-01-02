@@ -7,7 +7,6 @@ import com.innogent.crudwithmongo.repository.CompanyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -39,9 +38,9 @@ public class CompanyDao {
         return companyRepository.getAllProjectsByCompanyId(companyId);
     }
 
-    public Company findByName(String name) {
-        return companyRepository.findCompanyByName(name);
-    }
+//    public Company findByName(String name) {
+//        return companyRepository.findCompanyByName(name);
+//    }
 
     public List<Employee> findAllEmployeesByCompanyId(String companyId) {
         return companyRepository.getAllEmployeesByCompanyId(companyId);

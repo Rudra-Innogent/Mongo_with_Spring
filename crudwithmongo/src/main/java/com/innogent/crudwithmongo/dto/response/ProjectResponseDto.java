@@ -1,7 +1,9 @@
 package com.innogent.crudwithmongo.dto.response;
 
-import java.util.List;
+import lombok.Data;
 
+import java.util.List;
+@Data
 public class ProjectResponseDto {
     private String id;
     private String projectName;

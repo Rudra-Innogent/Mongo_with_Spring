@@ -3,9 +3,10 @@ package com.innogent.crudwithmongo.service;
 import com.innogent.crudwithmongo.dto.request.ProjectRequestDto;
 import com.innogent.crudwithmongo.dto.response.ProjectResponseDto;
 import com.innogent.crudwithmongo.entity.Project;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@Service
 public interface ProjectService {
 
     public ProjectResponseDto create(ProjectRequestDto projectRequestDto);

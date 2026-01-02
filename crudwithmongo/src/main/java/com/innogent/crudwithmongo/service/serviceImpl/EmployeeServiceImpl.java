@@ -38,8 +38,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public void delete(String id) {
-        employeeDao.delete(id);
+    public EmployeeResponseDto delete(String id) {
+        Employee employee = employeeDao.findById(id);
+      if(employee!=null)employeeDao.delete(id);
+
+      return employeeMapper.toDto(employee);
     }
 
     @Override

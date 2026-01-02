@@ -8,6 +8,7 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface CompanyMapper {
+
     CompanyResponseDto toDto(Company company);
 
     @Mapping(target="id", ignore=true)

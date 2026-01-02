@@ -2,6 +2,7 @@ package com.innogent.crudwithmongo.dao;
 
 import com.innogent.crudwithmongo.entity.Employee;
 import com.innogent.crudwithmongo.entity.Project;
+import com.innogent.crudwithmongo.repository.AggregationOperation;
 import com.innogent.crudwithmongo.repository.EmployeeRepository;
 import com.innogent.crudwithmongo.repository.ProjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,9 @@ public class EmployeeDao {
     private EmployeeRepository employeeRepository;
     @Autowired
     private ProjectRepository projectRepository;
+
+    @Autowired
+    private AggregationOperation aggregationOperation;
 
     public Employee create(Employee employee) {
         return employeeRepository.save(employee);
@@ -37,7 +41,11 @@ public class EmployeeDao {
     }
 
     public Project getProjectByEmployeeIdViaEmployeeRepo(String employeeId) {
-        return employeeRepository.getProjectEmployeeId(employeeId);
+     if( aggregationOperation.getProjectByEmployeeId(employeeId)
+             .equals(employeeRepository.getProjectEmployeeId(employeeId)))
+             System.out.println("Successfully tested aggregation with MongoTemplate");
+
+     return employeeRepository.getProjectEmployeeId(employeeId);
     }
 
     public Employee update(Employee employee) {
